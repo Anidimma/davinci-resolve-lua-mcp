@@ -1,5 +1,7 @@
 # Contributing
 
+The workstation copy is maintained by Divinity ([@Anidimma](https://github.com/Anidimma)). Review local changes with Divinity. The release and attestation instructions below describe upstream. A separately published fork needs its own repository, registry namespace and attestations.
+
 This file is the branch, review and release flow. The [README](README.md) covers install and
 use; `CLAUDE.md` is the design record.
 

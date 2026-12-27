@@ -1,5 +1,7 @@
 # CLAUDE.md
 
+Local maintainer: Divinity (@Anidimma). The original author is Saad Khan. Keep the MIT notice intact. Publication instructions and registry identifiers below describe upstream only.
+
 Guidance for Claude Code in this repository.
 
 ## What this is

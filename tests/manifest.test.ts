@@ -27,6 +27,20 @@ interface Manifest {
   privacy_policies: string[];
 }
 
+test('workstation maintainer and original MIT attribution are distinct', async () => {
+  const read = (file: string) => fsp.readFile(path.join(repoRoot(), file), 'utf8');
+  const pkg = JSON.parse(await read('package.json'));
+  const manifest = JSON.parse(await read('manifest.json'));
+  assert.equal(pkg.author, 'Saad Khan');
+  assert.equal(pkg.maintainers[0].name, 'Divinity');
+  assert.equal(pkg.maintainers[0].url, 'https://github.com/Anidimma');
+  assert.equal(manifest.author.url, pkg.maintainers[0].url);
+  assert.equal(manifest.repository.url, 'https://github.com/Anidimma/davinci-resolve-lua-mcp');
+  assert.equal(manifest.support, manifest.repository.url + '/issues');
+  assert.equal(pkg.bugs, manifest.support);
+  assert.match(await read('LICENSE'), /Copyright \(c\) 2026 Saad Khan/);
+});
+
 test('manifest.json tools equal tools/list and the versions agree', async () => {
   const root = repoRoot();
   const manifest = JSON.parse(await fsp.readFile(path.join(root, 'manifest.json'), 'utf8')) as Manifest;
@@ -36,7 +50,7 @@ test('manifest.json tools equal tools/list and the versions agree', async () => 
   assert.equal(pkg.name, SERVER_NAME);
   assert.equal(manifest.version, SERVER_VERSION);
   assert.equal(pkg.version, SERVER_VERSION);
-  assert.equal(manifest.display_name, 'DaVinci Resolve Lua MCP');
+  assert.equal(manifest.display_name, 'DaVinci Resolve Lua MCP (Divinity edition)');
   assert.equal(manifest.server.type, 'node');
   assert.equal(manifest.server.entry_point, 'server/index.js');
   assert.equal(manifest.server.mcp_config.command, 'node');

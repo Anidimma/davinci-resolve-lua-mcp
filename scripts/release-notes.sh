@@ -32,7 +32,7 @@ cat <<'EOF'
 2. In Resolve, open a project and click `Workspace > Scripts > resolve_mcp_bridge`. The extension put that script there when it first started. Click it again after every Resolve launch.
 3. Ask Claude "Are you connected to DaVinci Resolve?".
 
-The [README](https://github.com/saadk408/davinci-resolve-lua-mcp#readme) has the tool table, the settings, troubleshooting and the security notes.
+The [README](https://github.com/Anidimma/davinci-resolve-lua-mcp#readme) has the tool table, the settings, troubleshooting and the security notes.
 
 ## Requirements
 
@@ -40,7 +40,7 @@ macOS, or Windows 10 or 11 (experimental, see below). DaVinci Resolve 21.1 free 
 
 ## Windows (experimental)
 
-The Windows paths follow Blackmagic's documented layout and were not measured on a Windows machine. If you run this on Windows, please open an issue titled "Windows measurement: Resolve <version>, Windows <version>, Claude Desktop <direct download or Microsoft Store>" with the `resolve_status` answer and the filled-in checklist from [docs/windows.md](https://github.com/saadk408/davinci-resolve-lua-mcp/blob/main/docs/windows.md); the decoded `claude_diag` output is the most useful attachment. A measurement that contradicts an assumed path changes the default in the next release.
+The Windows paths follow Blackmagic's documented layout and were not measured on a Windows machine. If you run this on Windows, please open an issue titled "Windows measurement: Resolve <version>, Windows <version>, Claude Desktop <direct download or Microsoft Store>" with the `resolve_status` answer and the filled-in checklist from [docs/windows.md](https://github.com/Anidimma/davinci-resolve-lua-mcp/blob/main/docs/windows.md); the decoded `claude_diag` output is the most useful attachment. A measurement that contradicts an assumed path changes the default in the next release.
 
 ## Signing
 
@@ -48,7 +48,7 @@ This bundle is not code-signed. Claude Desktop installs it as an unsigned extens
 
 ## Provenance
 
-The workflow run that built this file recorded a build-provenance attestation for it (Sigstore, public transparency log). Verify a download with `gh attestation verify davinci-resolve-lua-mcp.mcpb -R saadk408/davinci-resolve-lua-mcp`.
+The workflow run that built this file recorded a build-provenance attestation for it (Sigstore, public transparency log). Verify a download with `gh attestation verify davinci-resolve-lua-mcp.mcpb -R Anidimma/davinci-resolve-lua-mcp`.
 
 EOF
 printf '## Checksum\n\nSHA-256 of `%s`: `%s`\n' "$name" "$sha"

@@ -31,7 +31,7 @@ The extension shares nothing with anyone. Anthropic (through Claude Desktop) and
 - The request file: one call.
 - The last answer and the session record in `Fusion.prefs`: until overwritten; under 2 KB after a clean stop. Remove the `Global.ResolveLuaBridge.*` keys to clear them.
 - The server log: until you delete it or it passes 5 MB.
-- Everything else: until you follow the Uninstall steps in the [README](https://github.com/saadk408/davinci-resolve-lua-mcp#uninstall): remove the extension, delete the two scripts, delete the state directory.
+- Everything else: until you follow the Uninstall steps in the [README](https://github.com/Anidimma/davinci-resolve-lua-mcp#uninstall): remove the extension, delete the two scripts, delete the state directory.
 
 ## Your controls
 
@@ -42,8 +42,8 @@ The extension shares nothing with anyone. Anthropic (through Claude Desktop) and
 
 ## Contact
 
-Questions about this policy: [open an issue](https://github.com/saadk408/davinci-resolve-lua-mcp/issues). Security problems: the repository's Security tab ("Report a vulnerability"), as [SECURITY.md](https://github.com/saadk408/davinci-resolve-lua-mcp/blob/main/SECURITY.md) describes, never a public issue.
+For this workstation copy, contact Divinity ([@Anidimma](https://github.com/Anidimma)). Report security concerns privately and omit credentials and project data.
 
 ## Changes
 
-This policy lives in the repository, and its git history is the record of changes. The extension's manifest links this file on the `main` branch.
+This file describes the workstation copy. The manifest links to this policy in the workstation fork.

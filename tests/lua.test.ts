@@ -20,16 +20,29 @@ import {
 import { makeTempDirs } from './helpers/tmp.js';
 import { parseRequestFile } from './helpers/fakeBridge.js';
 
-export const FUSCRIPT = '/Applications/DaVinci Resolve/DaVinci Resolve.app/Contents/Libraries/Fusion/fuscript';
+export function runnerPath(platform: NodeJS.Platform, programFiles: string): string {
+  if (platform === 'win32') {
+    if (!path.win32.isAbsolute(programFiles)) throw new Error('Expected an absolute Program Files directory');
+    return path.win32.join(programFiles, 'Blackmagic Design', 'DaVinci Resolve', 'fuscript.exe');
+  }
+  return platform === 'darwin' ? '/Applications/DaVinci Resolve/DaVinci Resolve.app/Contents/Libraries/Fusion/fuscript' : '';
+}
+export const FUSCRIPT = runnerPath(process.platform, process.env.ProgramW6432 || process.env.ProgramFiles || 'C:\\Program Files');
+
+test('Resolve scripting runner uses the native installation directory', () => {
+  assert.equal(runnerPath('win32', 'D:\\Programs'), 'D:\\Programs\\Blackmagic Design\\DaVinci Resolve\\fuscript.exe');
+  assert.match(runnerPath('darwin', ''), /^\/Applications\/.*\/fuscript$/);
+  assert.throws(() => runnerPath('win32', 'relative'));
+});
 /** Skip option for tests that need Resolve's Lua runner (absent on a machine without Resolve). */
 export const NEEDS_FUSCRIPT = { skip: existsSync(FUSCRIPT) ? false : 'fuscript not installed' };
 const execFileAsync = promisify(execFile);
 
 /** Run a Lua file under fuscript and return stdout without the two banner lines. */
 export async function runFuscript(file: string, env: NodeJS.ProcessEnv = {}): Promise<string> {
-  const { stdout } = await execFileAsync(FUSCRIPT, ['-l', 'lua', file], { env: { ...process.env, ...env }, maxBuffer: 8 * 1024 * 1024 });
+  const { stdout } = await execFileAsync(FUSCRIPT, ['-l', 'lua', file], { env: { ...process.env, ...env }, windowsHide: true, timeout: 30000, maxBuffer: 8 * 1024 * 1024 });
   return stdout
-    .split('\n')
+    .split(/\r?\n/)
     .filter((l) => !l.startsWith('DaVinci Resolve Script') && !l.startsWith('Copyright'))
     .join('\n');
 }

@@ -2,9 +2,9 @@
 
 ## Reporting a vulnerability
 
-Report it privately through this repository's **Security** tab ("Report a vulnerability"), which opens an advisory only the maintainer can read. Please do not open a public issue for a security problem. This is a one-person project maintained in spare time; you will get an answer, but not always a fast one.
+For this workstation copy, contact Divinity ([@Anidimma](https://github.com/Anidimma)). Report security concerns privately and omit credentials and project data. For issues also affecting upstream, use its [private reporting channel](https://github.com/saadk408/davinci-resolve-lua-mcp/security).
 
-Only the latest release is supported. A fix ships as a new `.mcpb` ([latest download](https://github.com/saadk408/davinci-resolve-lua-mcp/releases/latest/download/davinci-resolve-lua-mcp.mcpb); the notes are on the Releases page); extensions installed from a file do not update on their own, so reinstall to get it.
+Upstream downloads do not include local changes. Rebuild and reinstall this copy after applying fixes.
 
 ## What counts
 

@@ -5,12 +5,13 @@
   "description": "Control the free edition of DaVinci Resolve 21.1 from Claude through a Lua script that runs inside Resolve. macOS and Windows (experimental), no Studio licence, no network.",
   "license": "MIT",
   "author": "Saad Khan",
+  "maintainers": [{ "name": "Divinity", "url": "https://github.com/Anidimma" }],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/saadk408/davinci-resolve-lua-mcp.git"
+    "url": "git+https://github.com/Anidimma/davinci-resolve-lua-mcp.git"
   },
-  "homepage": "https://github.com/saadk408/davinci-resolve-lua-mcp#readme",
-  "bugs": "https://github.com/saadk408/davinci-resolve-lua-mcp/issues",
+  "homepage": "https://github.com/Anidimma/davinci-resolve-lua-mcp#readme",
+  "bugs": "https://github.com/Anidimma/davinci-resolve-lua-mcp/issues",
   "engines": {
     "node": ">=20"
   },

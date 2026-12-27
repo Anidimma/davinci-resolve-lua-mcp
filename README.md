@@ -1,5 +1,9 @@
 # DaVinci Resolve Lua MCP
 
+**Workstation maintainer**  Divinity ([@Anidimma](https://github.com/Anidimma))
+
+The [workstation fork](https://github.com/Anidimma/davinci-resolve-lua-mcp) includes Windows Resolve scripting tests. Saad Khan authored the [upstream project](https://github.com/saadk408/davinci-resolve-lua-mcp). The [MIT licence](LICENSE) applies. The badges, downloads and release attestations below refer to upstream. Build this checkout to include local changes.
+
 *Control the free edition of DaVinci Resolve 21.1 from Claude through a Lua script that runs inside Resolve. macOS and Windows (experimental), no Studio licence, no network.*
 
 [![tests](https://github.com/saadk408/davinci-resolve-lua-mcp/actions/workflows/tests.yml/badge.svg)](https://github.com/saadk408/davinci-resolve-lua-mcp/actions/workflows/tests.yml) [![Release](https://img.shields.io/github/v/release/saadk408/davinci-resolve-lua-mcp)](https://github.com/saadk408/davinci-resolve-lua-mcp/releases/latest) [![License: MIT](https://img.shields.io/github/license/saadk408/davinci-resolve-lua-mcp)](LICENSE) ![Platforms: macOS, Windows (experimental)](https://img.shields.io/badge/platform-macOS_%7C_Windows_%28experimental%29-lightgrey) ![DaVinci Resolve 21.1 free edition](https://img.shields.io/badge/DaVinci_Resolve-21.1_free-blue)
@@ -27,7 +31,7 @@ DaVinci Resolve 21.1 moved Python scripting and the external scripting API to th
 - Claude Desktop. It ships the Node runtime the server needs (Node 20 or newer); nothing else is installed.
 - A project open in Resolve while you use the tools.
 
-## Install
+## Install the upstream release
 
 1. Download [`davinci-resolve-lua-mcp.mcpb`](https://github.com/saadk408/davinci-resolve-lua-mcp/releases/latest/download/davinci-resolve-lua-mcp.mcpb) (the latest release; the release notes and the SHA-256 are on the [Releases page](https://github.com/saadk408/davinci-resolve-lua-mcp/releases/latest)).
 2. Double-click the file, or drag it onto the Claude Desktop window. Claude Desktop shows the extension's details and five settings; keep the defaults and click **Install**.
@@ -229,13 +233,13 @@ $bytes = [byte[]]::new($hex.Length / 2); for ($i = 0; $i -lt $bytes.Length; $i++
 
 ## Privacy Policy
 
-The extension runs entirely on your machine and sends nothing anywhere. The full policy is [PRIVACY.md](https://github.com/saadk408/davinci-resolve-lua-mcp/blob/main/PRIVACY.md); in short:
+The extension runs entirely on your machine and sends nothing anywhere. The full policy is [PRIVACY.md](https://github.com/Anidimma/davinci-resolve-lua-mcp/blob/main/PRIVACY.md); in short:
 
 - **Collection.** It processes what Claude sends it (Lua code, marker text, names, paths) and what Resolve answers (project, timeline, clip and marker metadata, media paths). No accounts, no credentials, no telemetry, analytics or crash reporting.
 - **Use and storage.** That data lives only in the request file (one call, then deleted), the last answer in `Fusion.prefs`, the server log (ids, timings, paths and error messages; never Lua code, arguments or results) and Claude Desktop's copy of that log.
 - **Third-party sharing.** None by the extension. Claude Desktop sends tool inputs and results to Anthropic as part of your conversation, under Anthropic's privacy policy; GitHub serves the download.
 - **Retention.** Until the next call or bridge launch overwrites the answer, until the log passes 5 MB, and otherwise until you delete the files as described under [Uninstall](#uninstall).
-- **Contact.** Questions: [open an issue](https://github.com/saadk408/davinci-resolve-lua-mcp/issues). Security problems: the repository's Security tab, as [SECURITY.md](https://github.com/saadk408/davinci-resolve-lua-mcp/blob/main/SECURITY.md) describes.
+- **Contact.** For this workstation copy, contact Divinity ([@Anidimma](https://github.com/Anidimma)). Report security concerns privately and omit credentials and project data.
 
 ## Uninstall
 
@@ -255,7 +259,7 @@ Prerequisites:
 - The Makefile is macOS-only. On Windows, run the same gates from Git Bash as [docs/windows.md](docs/windows.md#developing-on-windows) lists; the `fuscript` tests and `make smoke` have no Windows equivalent.
 
 ```sh
-git clone https://github.com/saadk408/davinci-resolve-lua-mcp.git
+git clone https://github.com/Anidimma/davinci-resolve-lua-mcp.git
 cd davinci-resolve-lua-mcp
 npm install
 make test      # Lua checks under fuscript + the Node suite
