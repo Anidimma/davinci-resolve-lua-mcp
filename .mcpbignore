@@ -30,3 +30,5 @@ scripts/set-version.mjs
 cert.pem
 key.pem
 *.bak*
+COMMANDS.md
+server/status

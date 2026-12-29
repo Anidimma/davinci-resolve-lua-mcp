@@ -7,6 +7,7 @@
 import { spawn, spawnSync } from 'node:child_process';
 import * as fs from 'node:fs';
 import { createRequire } from 'node:module';
+import { createInterface } from 'node:readline';
 import * as os from 'node:os';
 import * as path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -83,7 +84,13 @@ function probe(serverJs, env) {
       timedOut = true;
       child.kill();
     }, PROBE_TIMEOUT_MS);
-    child.stdout.on('data', (d) => (stdout += d));
+    // Keep stdin open until the asynchronous status tool has replied.
+    const pending = new Set([1, 2, 3]);
+    createInterface({ input: child.stdout }).on('line', line => {
+      stdout += line + '\n';
+      try { pending.delete(JSON.parse(line).id); } catch { return; }
+      if (!pending.size) child.stdin.end();
+    });
     child.stderr.on('data', (d) => (stderr += d));
     child.on('close', (code) => {
       clearTimeout(timer);
@@ -95,7 +102,7 @@ function probe(serverJs, env) {
       { jsonrpc: '2.0', id: 2, method: 'tools/list', params: {} },
       { jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'resolve_status', arguments: {} } },
     ];
-    child.stdin.end(lines.map((l) => `${JSON.stringify(l)}\n`).join(''));
+    child.stdin.write(lines.map((l) => `${JSON.stringify(l)}\n`).join(''));
   });
 }
 
@@ -148,6 +155,8 @@ try {
       if (!tools.includes('resolve_status')) bad('resolve_status missing from tools/list');
     }
     const status = replies.find((m) => m && m.id === 3);
+    if (status?.error) bad('resolve_status error ' + status.error.code + ' ' + status.error.message);
+    if (status?.result?.isError) bad('resolve_status reported a tool failure');
     const platform = status?.result?.structuredContent?.platform;
     if (platform !== process.platform) bad(`resolve_status.platform is ${JSON.stringify(platform)}, expected ${process.platform}`);
     if (fs.existsSync(path.join(dirs.state, 'lock'))) bad('the unpacked server left its lock file behind');

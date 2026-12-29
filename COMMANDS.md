@@ -31,3 +31,7 @@ Use `/doctor` for project registration, model inventory and integration evidence
 At the beginning of a session in an enrolled workspace, use the registered Studio AI client to run /startup before executing project tools. Review blockers with /security full. Use /requirements for environment and profile details, /services for resource information and /shutdown-session to release the chat session. An unenrolled nested repository needs its own registration for direct chat. Never borrow another project's connection.
 
 From the workstation root, preview with .\Repository-Session.ps1 -Action Status. Select an enrolled folder with -Project and use -Action Start and -Action Stop in the same terminal for reversible activation. Respect workspace boundaries. A successful scan does not grant permission to execute code or install software.
+
+## Dependency validation
+
+The lockfile pins MCP client and server 2.6.0 and overrides MCPB's Zod dependency with 4.6.7. Run the TypeScript checks, Node tests, manifest validation and packaged bundle check after dependency changes. The package check waits for the asynchronous status reply before closing stdin. It verifies the isolated server and 15 tools. Live Resolve access requires a separate scripting session.
